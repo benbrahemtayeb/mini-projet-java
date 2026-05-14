@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.thinkgreen.controller.NewReportController"
+            styleClass="root-pane">
+
+    <!-- SIDEBAR identique -->
+    <left>
+        <VBox styleClass="sidebar" spacing="10" minWidth="200">
+            <Label text="ThinkGreen" styleClass="sidebar-logo"/>
+            <Separator/>
+            <Button text="📊 Dashboard"        onAction="#cancel"             maxWidth="Infinity" styleClass="sidebar-btn"/>
+            <Button text="➕ Nouveau Rapport"   styleClass="sidebar-btn-active" maxWidth="Infinity"/>
+            <Button text="📋 Historique"        onAction="#goToHistory"        maxWidth="Infinity" styleClass="sidebar-btn"/>
+            <Button text="⚙ Catégories"         onAction="#goToManageCategories" maxWidth="Infinity" styleClass="sidebar-btn"/>
+            <padding><Insets top="20" right="15" bottom="20" left="15"/></padding>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="16" styleClass="main-content">
+            <Label text="Nouveau Rapport Carbone" styleClass="page-title"/>
+
+            <!-- Date -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Date du rapport :" styleClass="form-label"/>
+                <DatePicker fx:id="datePicker"/>
+            </HBox>
+
+            <!-- Sélection facteur -->
+            <VBox styleClass="card" spacing="12">
+                <Label text="Ajouter un item" styleClass="section-title"/>
+                <GridPane hgap="15" vgap="10">
+                    <Label text="Catégorie"         GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="form-label"/>
+                    <ComboBox fx:id="categoryCombo"  GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="180" promptText="Choisir…"/>
+
+                    <Label text="Activité"           GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="form-label"/>
+                    <ComboBox fx:id="factorCombo"    GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="320"
+                              promptText="Choisir une catégorie d'abord" onAction="#onFactorSelected"/>
+
+                    <Label text="Quantité"           GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="form-label"/>
+                    <TextField fx:id="quantityField" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                               prefWidth="150" promptText="ex. 120"/>
+                </GridPane>
+
+                <Label fx:id="tipLabel" styleClass="tip-label" wrapText="true"/>
+
+                <HBox spacing="10">
+                    <Button text="➕ Ajouter l'item"    onAction="#addItem"         styleClass="btn-primary"/>
+                    <Button text="🗑 Supprimer sélection" onAction="#removeSelected" styleClass="btn-danger"/>
+                </HBox>
+
+                <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            </VBox>
+
+            <!-- Table -->
+            <TableView fx:id="itemsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCategory" text="Catégorie" prefWidth="120"/>
+                    <TableColumn fx:id="colLabel"    text="Activité"  prefWidth="200"/>
+                    <TableColumn fx:id="colQuantity" text="Quantité"  prefWidth="150"/>
+                    <TableColumn fx:id="colCo2"      text="CO2 émis"  prefWidth="140"/>
+                </columns>
+                <placeholder><Label text="Aucun item ajouté."/></placeholder>
+            </TableView>
+
+            <!-- Total + actions -->
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Label fx:id="totalLabel" text="Total : 0.0000 kg CO2" styleClass="total-label"/>
+                <Label fx:id="errorLabel" styleClass="error-label" visible="false" wrapText="true"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Annuler"     onAction="#cancel"      styleClass="btn-secondary"/>
+                <Button text="💾 Enregistrer" onAction="#saveReport" styleClass="btn-primary"/>
+            </HBox>
+
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,93 @@
+.root-pane {
+    -fx-background-color: #F1F8E9;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* sidebar */
+.sidebar { -fx-background-color: #1B5E20; -fx-min-width: 200px; }
+.sidebar-logo { -fx-text-fill: #A5D6A7; -fx-font-size: 20px; -fx-font-weight: bold; }
+.sidebar-user { -fx-text-fill: #C8E6C9; -fx-font-size: 12px; }
+
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #C8E6C9;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 12;
+    -fx-cursor: hand;
+}
+.sidebar-btn:hover { -fx-background-color: #2E7D32; -fx-text-fill: white; }
+.sidebar-btn-active {
+    -fx-background-color: #2E7D32;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 12;
+}
+.sidebar-btn-danger { -fx-background-color: transparent; -fx-text-fill: #FFCDD2; -fx-alignment: CENTER_LEFT; -fx-padding: 10 12; -fx-cursor: hand; }
+.sidebar-btn-danger:hover { -fx-background-color: #C62828; -fx-text-fill: white; }
+
+/* layout */
+.main-content { -fx-background-color: #F1F8E9; }
+.page-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1B5E20; }
+.section-title { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2E7D32; }
+
+/* card */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 6, 0, 0, 2);
+    -fx-padding: 16;
+}
+
+/* stat */
+.stat-title { -fx-font-size: 11px; -fx-text-fill: #757575; -fx-font-weight: bold; -fx-wrap-text: true; -fx-text-alignment: center; }
+.stat-value { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2E7D32; }
+
+/* forms */
+.form-label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #424242; }
+.form-field {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #C8E6C9;
+    -fx-border-width: 1.5;
+    -fx-padding: 7 10;
+}
+.form-field:focused { -fx-border-color: #4CAF50; }
+
+/* buttons */
+.btn-primary { -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 9 18; -fx-cursor: hand; }
+.btn-primary:hover { -fx-background-color: #388E3C; }
+.btn-primary:pressed { -fx-background-color: #2E7D32; }
+.btn-secondary { -fx-background-color: #E0E0E0; -fx-text-fill: #424242; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 9 18; -fx-cursor: hand; }
+.btn-secondary:hover { -fx-background-color: #BDBDBD; }
+.btn-danger { -fx-background-color: #EF5350; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 9 18; -fx-cursor: hand; }
+.btn-danger:hover { -fx-background-color: #C62828; }
+
+/* labels */
+.logo-text { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2E7D32; }
+.subtitle { -fx-font-size: 13px; -fx-text-fill: #757575; }
+.error-label { -fx-text-fill: #C62828; -fx-font-size: 12px; -fx-font-weight: bold; }
+.success-label { -fx-text-fill: #2E7D32; -fx-font-size: 12px; -fx-font-weight: bold; }
+.status-label { -fx-text-fill: #616161; -fx-font-size: 12px; }
+.total-label { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B5E20; }
+.no-data-label { -fx-font-size: 13px; -fx-text-fill: #9E9E9E; }
+.tip-label { -fx-font-size: 12px; -fx-text-fill: #388E3C; -fx-font-style: italic; -fx-wrap-text: true; }
+.link { -fx-text-fill: #4CAF50; -fx-font-size: 12px; }
+.advice-label { -fx-font-size: 12px; -fx-text-fill: #1B5E20; -fx-wrap-text: true; -fx-font-style: italic; }
+
+/* table */
+.table-view { -fx-background-color: white; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; }
+.table-row-cell:selected { -fx-background-color: #C8E6C9; -fx-text-fill: #1B5E20; }
+.column-header { -fx-background-color: #F5F5F5; -fx-font-weight: bold; -fx-text-fill: #424242; }
+
+/* charts */
+.chart { -fx-background-color: transparent; }
+.chart-plot-background { -fx-background-color: white; }
+.chart-legend { -fx-background-color: transparent; }
+.default-color0.chart-bar { -fx-bar-fill: #EF5350; }
+.default-color1.chart-bar { -fx-bar-fill: #66BB6A; }
+.default-color2.chart-bar { -fx-bar-fill: #FFA726; }
+.default-color0.chart-pie { -fx-pie-color: #EF5350; }
+.default-color1.chart-pie { -fx-pie-color: #66BB6A; }
+.default-color2.chart-pie { -fx-pie-color: #FFA726; }

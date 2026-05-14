@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.thinkgreen.controller.DashboardController"
+            styleClass="root-pane">
+
+    <left>
+        <VBox styleClass="sidebar" spacing="10" minWidth="200">
+            <Label text="ThinkGreen" styleClass="sidebar-logo"/>
+            <Label fx:id="usernameLabel" styleClass="sidebar-user" wrapText="true"/>
+            <Separator/>
+            <Button text="📊 Dashboard"       maxWidth="Infinity" styleClass="sidebar-btn-active"/>
+            <Button text="➕ Nouveau Rapport"  onAction="#goToNewReport"        maxWidth="Infinity" styleClass="sidebar-btn"/>
+            <Button text="📋 Historique"       onAction="#goToHistory"          maxWidth="Infinity" styleClass="sidebar-btn"/>
+            <Button text="⚙ Catégories"        onAction="#goToManageCategories" maxWidth="Infinity" styleClass="sidebar-btn"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="🚪 Déconnexion"      onAction="#logout"        maxWidth="Infinity" styleClass="sidebar-btn-danger"/>
+            <padding><Insets top="20" right="15" bottom="20" left="15"/></padding>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="16" styleClass="main-content">
+            <Label text="Tableau de bord" styleClass="page-title"/>
+
+            <!-- Stat cards -->
+            <HBox spacing="16">
+                <VBox styleClass="card" alignment="CENTER" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Dernier rapport" styleClass="stat-title"/>
+                    <Label fx:id="totalCo2Label" text="–" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="card" alignment="CENTER" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Rapports enregistrés" styleClass="stat-title"/>
+                    <Label fx:id="reportCountLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="card" alignment="CENTER" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Moyenne CO2" styleClass="stat-title"/>
+                    <Label fx:id="avgCo2Label" text="–" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+
+            <!-- Charts + conseil -->
+            <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+                <!-- BarChart -->
+                <BarChart fx:id="barChart" animated="true" HBox.hgrow="ALWAYS">
+                    <xAxis><CategoryAxis label="Catégorie"/></xAxis>
+                    <yAxis><NumberAxis label="CO2 (kg)" lowerBound="0" autoRanging="true"/></yAxis>
+                </BarChart>
+
+                <!-- PieChart + conseil -->
+                <VBox spacing="12" minWidth="220" maxWidth="260">
+                    <PieChart fx:id="pieChart" animated="true" labelsVisible="true" VBox.vgrow="ALWAYS"/>
+                    <VBox styleClass="card" spacing="6">
+                        <Label text="💡 Conseil" styleClass="section-title"/>
+                        <Label fx:id="adviceLabel" styleClass="advice-label" wrapText="true"
+                               text="Créez un rapport pour obtenir un conseil personnalisé."/>
+                    </VBox>
+                </VBox>
+            </HBox>
+
+            <Label fx:id="noDataLabel" text="Aucun rapport – créez votre premier rapport !"
+                   styleClass="no-data-label" visible="false"/>
+
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+        </VBox>
+    </center>
+</BorderPane>

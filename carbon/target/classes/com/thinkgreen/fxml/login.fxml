@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.thinkgreen.controller.LoginController"
+           styleClass="root-pane">
+
+    <VBox alignment="CENTER" spacing="20" maxWidth="400"
+          styleClass="card">
+
+        <Label text="ThinkGreen" styleClass="logo-text"/>
+        <Label text="Calculatrice Empreinte Carbone" styleClass="subtitle"/>
+
+        <VBox spacing="8">
+            <Label text="Email" styleClass="form-label"/>
+            <TextField fx:id="emailField" promptText="votre@email.com" styleClass="form-field"/>
+        </VBox>
+
+        <VBox spacing="8">
+            <Label text="Mot de passe" styleClass="form-label"/>
+            <PasswordField fx:id="passwordField" promptText="••••••••" styleClass="form-field"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" styleClass="error-label" visible="false" wrapText="true"/>
+
+        <Button text="Se connecter" onAction="#handleLogin"
+                styleClass="btn-primary" maxWidth="Infinity"/>
+
+        <Hyperlink text="Pas encore de compte ? S'inscrire"
+                   onAction="#goToRegister" styleClass="link"/>
+
+        <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+    </VBox>
+</StackPane>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.thinkgreen.controller.ManageCategoriesController"
+            styleClass="root-pane">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" spacing="10" minWidth="200">
+            <Label text="ThinkGreen" styleClass="sidebar-logo"/>
+            <Separator/>
+            <Button text="📊 Dashboard"        onAction="#goToDashboard" maxWidth="Infinity" styleClass="sidebar-btn"/>
+            <Button text="➕ Nouveau Rapport"   onAction="#goToNewReport" maxWidth="Infinity" styleClass="sidebar-btn"/>
+            <Button text="📋 Historique"        onAction="#goToHistory"   maxWidth="Infinity" styleClass="sidebar-btn"/>
+            <Button text="⚙ Catégories"         styleClass="sidebar-btn-active"               maxWidth="Infinity"/>
+            <padding><Insets top="20" right="15" bottom="20" left="15"/></padding>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="16" styleClass="main-content">
+            <Label text="Gestion des catégories et facteurs" styleClass="page-title"/>
+
+            <!-- Ligne du haut : 2 cartes côte à côte -->
+            <HBox spacing="16">
+
+                <!-- Carte : Nouvelle catégorie -->
+                <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                    <Label text="Nouvelle catégorie" styleClass="section-title"/>
+                    <GridPane hgap="12" vgap="10">
+                        <Label text="Nom"   GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="form-label"/>
+                        <TextField fx:id="catNameField"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                   prefWidth="200" promptText="ex. LOGEMENT"/>
+
+                        <Label text="Unité" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="form-label"/>
+                        <TextField fx:id="catUnitField"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                   prefWidth="200" promptText="ex. m²"/>
+                    </GridPane>
+                    <Label fx:id="catStatusLabel" wrapText="true"/>
+                    <Button text="➕ Créer la catégorie" onAction="#addCategory" styleClass="btn-primary"/>
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                </VBox>
+
+                <!-- Carte : Nouveau facteur -->
+                <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                    <Label text="Nouveau facteur d'émission" styleClass="section-title"/>
+                    <GridPane hgap="12" vgap="10">
+                        <Label text="Catégorie"    GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="form-label"/>
+                        <ComboBox fx:id="factorCategoryCombo"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                  prefWidth="200" promptText="Choisir…"/>
+
+                        <Label text="Activité"     GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="form-label"/>
+                        <TextField fx:id="factorLabelField"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                   prefWidth="200" promptText="ex. Chauffage gaz"/>
+
+                        <Label text="CO2/unité"    GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="form-label"/>
+                        <TextField fx:id="factorCo2Field"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="2"
+                                   prefWidth="200" promptText="ex. 0.2"/>
+
+                        <Label text="Unité"        GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="form-label"/>
+                        <TextField fx:id="factorUnitField"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="3"
+                                   prefWidth="200" promptText="ex. m²"/>
+                    </GridPane>
+                    <Label fx:id="factorStatusLabel" wrapText="true"/>
+                    <Button text="➕ Ajouter le facteur" onAction="#addFactor" styleClass="btn-primary"/>
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                </VBox>
+            </HBox>
+
+            <!-- Tableau des facteurs existants -->
+            <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+                <Label text="Facteurs d'émission existants" styleClass="section-title"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Filtrer par catégorie :" styleClass="form-label"/>
+                    <ComboBox fx:id="filterCombo" prefWidth="180" onAction="#filterFactors"/>
+                </HBox>
+                <TableView fx:id="factorsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCat"   text="Catégorie" prefWidth="130"/>
+                        <TableColumn fx:id="colLabel" text="Activité"  prefWidth="220"/>
+                        <TableColumn fx:id="colCo2"   text="CO2/unité" prefWidth="120"/>
+                        <TableColumn fx:id="colUnit"  text="Unité"     prefWidth="100"/>
+                    </columns>
+                    <placeholder><Label text="Aucun facteur trouvé."/></placeholder>
+                </TableView>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label fx:id="tableStatusLabel" styleClass="status-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="🗑 Supprimer la sélection" onAction="#deleteFactor" styleClass="btn-danger"/>
+                </HBox>
+                <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            </VBox>
+
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+        </VBox>
+    </center>
+</BorderPane>
